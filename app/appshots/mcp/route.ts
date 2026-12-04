@@ -102,7 +102,7 @@ const handler = createMcpHandler(
           "visible on the screen behind it — a figure, a streak, a label — rather than " +
           "advertising: it is evidence the app does what it says.\n\n" +
           `Images (screenshots, the app icon, media notes): with a shell, upload a PNG, JPEG, ` +
-          `WebP or SVG first — \`curl -s --data-binary @file.png ${UPLOAD}\` — which answers ` +
+          `WebP or SVG first — \`curl -s -H 'Content-Type: application/octet-stream' --data-binary @file.png ${UPLOAD}\` — which answers ` +
           "{screenshot, w, h}; pass that id where an image goes. Uploads live in the open tab: " +
           "after the user reloads it, upload again. Without a shell, add slides without " +
           "`screenshot` and ask the user to drag the images in.\n\n" +

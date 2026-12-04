@@ -1,6 +1,10 @@
 // An agent with a shell uploads a local screenshot here:
 //
-//   curl -s --data-binary @shot.png https://mcps.seracreativo.com/appshots/session/<code>/upload
+//   curl -s -H 'Content-Type: application/octet-stream' --data-binary @shot.png \
+//     https://mcps.seracreativo.com/appshots/session/<code>/upload
+//
+// Without that header curl sends a form, and Vercel answers BAD_REQUEST for
+// any binary form body past ~400 KB before this code runs.
 //
 // The bytes are handed to the tab, and the answer — an id to use in
 // appshots_edit, plus the image's size — comes back once the tab has them.
