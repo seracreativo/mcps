@@ -46,9 +46,18 @@ function redis() {
       // up to 40 s. The default pool has ONE: the second waiter would block
       // behind the first, across sessions.
       isolationPoolOptions: { max: 64 },
+      socket: {
+        connectTimeout: 5_000,
+        // The default retries forever, so an unreachable Redis hung every
+        // call until Vercel killed it with a bare 504.
+        reconnectStrategy: (retries, cause) => (retries < 3 ? 250 * (retries + 1) : cause),
+      },
     });
     // Without a listener, a dropped connection crashes the function.
-    client.on("error", () => {});
+    client.on("error", (error) => console.error("appshots redis:", error.message));
+    client.on("end", () => {
+      connecting = null;
+    });
     await client.connect();
     return client;
   })().catch((error) => {
